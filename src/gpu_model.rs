@@ -2046,6 +2046,7 @@ impl<'a> GpuModel<'a> {
         if let Err(e) = self.pf_grow(p.ids.len()) { crate::say!("prefill buffer: {e:#}; the image prompt runs in the buffer it has"); }
         let keys = p.cache_keys(hashes);
         let reused = self.cache_begin(&keys, keep)?;
+        crate::term::reused(reused);
         if keep > reused {
             self.prefill_image_range(p, embs, reused, keep, between)?;
             self.save_state()?;
